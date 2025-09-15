@@ -1,0 +1,466 @@
+/* Header */
+.header {
+	background: var(--white);
+	box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 1000;
+	padding: 0.125rem 0;
+	overflow: visible;
+}
+
+.header-content {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	padding: 0;
+	min-height: 82px;
+	position: relative;
+	gap: 2rem;
+}
+
+.logo h1 {
+	color: var(--primary-color);
+	font-size: 1.8rem;
+	font-weight: 700;
+}
+
+.logo-img {
+	height: 70px;
+	width: 70px;
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+/* Recolor black PNG logo to brand blue in header */
+.header .logo-img {
+	filter: invert(31%) sepia(98%) saturate(2297%) hue-rotate(212deg) brightness(94%) contrast(97%);
+}
+
+.logo-link {
+	text-decoration: none;
+	color: inherit;
+	display: block;
+	flex-shrink: 0;
+}
+
+/* Sabit boyutlu logo container - boyutu hiçbir şekilde değişmeyecek */
+.logo-container {
+	width: 280px;
+	height: 82px;
+	flex-shrink: 0;
+	flex-grow: 0;
+	overflow: visible;
+	position: relative;
+}
+
+.logo-text {
+	display: flex;
+	align-items: flex-end;
+	gap: 0;
+	flex-shrink: 0;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+}
+
+.logo-text-right {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	flex-shrink: 0;
+}
+
+.logo-text-uru {
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: var(--primary-color);
+	margin-left: -17px;
+	line-height: 1;
+	margin-bottom: 0;
+	margin-top: 0px;
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+.logo-subtitle {
+	font-size: 0.7rem;
+	line-height: 1;
+	color: #334155;
+	font-weight: 500;
+	letter-spacing: 0.2px;
+	margin-left: -47px;
+	margin-top: 2px;
+	white-space: nowrap;
+	overflow: visible;
+	text-overflow: clip;
+	max-width: none;
+}
+
+.nav ul {
+	display: flex;
+	list-style: none;
+	gap: 0.8rem;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+}
+
+.nav a {
+	text-decoration: none;
+	color: var(--text-dark);
+	font-weight: 500;
+	transition: color 0.3s ease;
+	font-size: 0.85rem;
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a.active {
+	color: var(--primary-color);
+}
+
+.nav a.active {
+	font-weight: 600;
+	position: relative;
+}
+
+.nav a.active::after {
+	content: '';
+	position: absolute;
+	bottom: -5px;
+	left: 0;
+	width: 100%;
+	height: 2px;
+	background: var(--primary-color);
+	border-radius: 1px;
+}
+
+/* Navigation container alignment */
+.nav {
+	display: flex;
+	align-items: center;
+	margin-right: 0;
+}
+
+/* Language switcher */
+.lang-switch {
+	display: flex;
+	align-items: center;
+	position: absolute;
+	right: 20px;
+	top: 50%;
+	transform: translateY(-50%);
+	flex-shrink: 0;
+	width: 60px;
+	justify-content: center;
+	z-index: 1002;
+}
+
+#lang-toggle {
+	appearance: none;
+	background: rgba(148, 163, 184, 0.15);
+	border: 1px solid rgba(148, 163, 184, 0.35);
+	color: #0f172a;
+	font-weight: 700;
+	cursor: pointer;
+	padding: 6px 10px;
+	border-radius: 8px;
+	transition: all 0.2s ease;
+	font-size: 0.8rem;
+	line-height: 1;
+	width: 44px;
+	text-align: center;
+	flex-shrink: 0;
+}
+
+#lang-toggle:hover {
+	background: rgba(59, 130, 246, 0.12);
+	border-color: rgba(59, 130, 246, 0.45);
+	color: var(--primary-color);
+	box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+}
+
+#lang-toggle:active {
+	transform: translateY(1px);
+}
+
+.lang-switch .sep { 
+	color: #94a3b8; 
+	font-weight: 400;
+	font-size: 0.8rem;
+}
+
+.mobile-menu-btn {
+	display: none;
+	flex-direction: column;
+	cursor: pointer;
+	padding: 5px;
+	z-index: 1001;
+	position: relative;
+}
+
+.mobile-menu-btn span {
+	width: 25px;
+	height: 3px;
+	background: var(--text-dark);
+	margin: 3px 0;
+	transition: 0.3s;
+	border-radius: 2px;
+	display: block;
+}
+
+/* Hamburger animation */
+.mobile-menu-btn.active span:nth-child(1) {
+	transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.mobile-menu-btn.active span:nth-child(2) {
+	opacity: 0;
+}
+
+.mobile-menu-btn.active span:nth-child(3) {
+	transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+	.mobile-menu-btn {
+		display: flex;
+	}
+
+	.header-content {
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		grid-template-areas:
+			"logo lang burger"
+			"nav nav nav";
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+		justify-content: stretch;
+	}
+
+	.logo { 
+		grid-area: logo; 
+		flex-shrink: 0;
+	}
+	
+	/* Mobilde logo container boyutunu koru */
+	.logo-container {
+		width: 320px;
+		height: 82px;
+		flex-shrink: 0;
+		flex-grow: 0;
+		overflow: visible;
+	}
+	
+	.lang-switch { grid-area: lang; justify-self: center; }
+	.mobile-menu-btn { grid-area: burger; justify-self: end; }
+	.nav { grid-area: nav; }
+
+	.nav {
+		display: none;
+		width: 100%;
+		background: var(--white);
+		border-top: 1px solid var(--border-color);
+		padding-top: 0.5rem;
+		box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+		margin-right: 0;
+	}
+
+	.nav ul {
+		flex-direction: column;
+		gap: 0.75rem;
+		overflow: visible;
+		white-space: normal;
+		padding-bottom: 0;
+		justify-content: flex-start;
+	}
+
+	.nav a {
+		font-size: 0.95rem;
+		padding: 0.5rem 0;
+		display: block;
+	}
+
+	.logo h1 {
+		font-size: 1.8rem;
+	}
+
+	.logo-text-uru {
+		font-size: 2.5rem;
+		margin-bottom: 0;
+		margin-left: -17px;
+		margin-top: 18px;
+		flex-shrink: 0;
+	}
+
+	.logo-subtitle {
+		font-size: 0.7rem;
+		margin-top: 2px;
+		margin-left: -47px;
+	}
+
+	/* Language switcher mobile adjustments */
+	.lang-switch {
+		position: static;
+		right: auto;
+		top: auto;
+		transform: none;
+		margin-left: 0;
+	}
+	.lang-switch button {
+		padding: 8px 10px;
+		font-size: 0.9rem;
+	}
+
+	/* Show nav when active */
+	.nav.active {
+		display: block;
+	}
+}
+
+/* Extra small screens */
+@media (max-width: 768px) {
+	.header-content {
+		grid-template-columns: 1fr auto auto;
+		gap: 0.25rem 0.5rem;
+	}
+	
+	.logo-container {
+		width: 280px;
+		height: 82px;
+	}
+	
+	.mobile-menu-btn {
+		z-index: 1002;
+		padding: 8px;
+	}
+	
+	.mobile-menu-btn span {
+		width: 22px;
+		height: 2px;
+	}
+}
+
+/* iPhone 12, 13, 14 and similar devices (390px) */
+@media (max-width: 390px) {
+	.header-content {
+		grid-template-columns: 1fr auto auto;
+		gap: 0.3rem 0.4rem;
+		padding: 0 12px;
+	}
+	
+	.logo-container {
+		width: 240px;
+		height: 75px;
+	}
+	
+	.logo-text-uru {
+		font-size: 2.2rem;
+		margin-left: -14px;
+		margin-top: 16px;
+	}
+	
+	.logo-subtitle {
+		font-size: 0.65rem;
+		margin-left: -40px;
+	}
+	
+	.mobile-menu-btn {
+		z-index: 1002;
+		padding: 7px;
+	}
+	
+	.mobile-menu-btn span {
+		width: 21px;
+		height: 2px;
+		margin: 2.5px 0;
+	}
+	
+	.lang-switch {
+		width: 55px;
+	}
+	
+	#lang-toggle {
+		padding: 7px 9px;
+		font-size: 0.8rem;
+		width: 42px;
+	}
+	
+	.nav {
+		padding-top: 0.8rem;
+	}
+	
+	.nav ul {
+		gap: 0.6rem;
+	}
+	
+	.nav a {
+		font-size: 0.92rem;
+		padding: 0.45rem 0;
+	}
+}
+
+/* iPhone SE and small mobile devices (375px and below) */
+@media (max-width: 375px) {
+	.header-content {
+		grid-template-columns: 1fr auto auto;
+		gap: 0.2rem 0.3rem;
+		padding: 0 10px;
+	}
+	
+	.logo-container {
+		width: 220px;
+		height: 70px;
+	}
+	
+	.logo-text-uru {
+		font-size: 2rem;
+		margin-left: -12px;
+		margin-top: 15px;
+	}
+	
+	.logo-subtitle {
+		font-size: 0.6rem;
+		margin-left: -35px;
+	}
+	
+	.mobile-menu-btn {
+		z-index: 1002;
+		padding: 6px;
+	}
+	
+	.mobile-menu-btn span {
+		width: 20px;
+		height: 2px;
+		margin: 2px 0;
+	}
+	
+	.lang-switch {
+		width: 50px;
+	}
+	
+	#lang-toggle {
+		padding: 6px 8px;
+		font-size: 0.75rem;
+		width: 40px;
+	}
+	
+	.nav {
+		padding-top: 0.75rem;
+	}
+	
+	.nav ul {
+		gap: 0.5rem;
+	}
+	
+	.nav a {
+		font-size: 0.9rem;
+		padding: 0.4rem 0;
+	}
+}
