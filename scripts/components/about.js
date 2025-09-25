@@ -1,7 +1,7 @@
 // 
 // About section number counter animation
 // Designed by @glitchidea
-// GitHub: https://github.com/glitchidea
+// GitHub: https://glitchidea.com/
 //
 
 function animateCounter(element, target, duration = 2000) {

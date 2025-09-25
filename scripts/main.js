@@ -1,6 +1,6 @@
 // 
 // Main JavaScript designed by @glitchidea
-// GitHub: https://github.com/glitchidea
+// GitHub: https://glitchidea.com/
 // Cybersecurity Expert & Web Developer
 //
 // Main JavaScript File
